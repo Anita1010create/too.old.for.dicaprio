@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién es Quién? - El Juego</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="welcome-screen" class="screen">
+        <div class="card-intro">
+            <h1>¿Sabes quién es quién?</h1>
+            <p>¿Cuánto conoces realmente a quienes están compartiendo mesa contigo hoy? ¿sabes a quiénes ha invitado Teresa o no tienes ni idea? Lee el dato y selecciona a la persona correcta. ¿Eres la que más sabe o todo esto te pilla un poco <i>out</i>?¡Dale (don dale)!</p>
+            
+            <!-- NUEVO: Selector de participantes -->
+            <div class="participants-selection">
+                <h3>¿Qué personas tienes ahora mismo en tu mesa? ¡Selecciona a todas ellas! Deben estar en verde si están presentes.</h3>
+                <div class="checkbox-group">
+                    <div class="check-item"><input type="checkbox" id="chk-bego" value="bego" checked><label for="chk-bego">Bego</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-luis" value="luis" checked><label for="chk-luis">Luis</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-julia" value="julia" checked><label for="chk-julia">Julia</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-rocio" value="rocio" checked><label for="chk-rocio">Rocío</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-elena" value="elena" checked><label for="chk-elena">Elena</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-patri" value="patri" checked><label for="chk-patri">Patri</label></div>
+                    <div class="check-item"><input type="checkbox" id="chk-tere" value="tere" checked><label for="chk-tere">Tere</label></div>
+                </div>
+            </div>
+
+            <button id="start-btn" class="main-button">Empezar a jugar</button>
+        </div>
+    </section>
+
+    <!-- TABLERO DE JUEGO -->
+    <section id="game-screen" class="screen hidden">
+        <header class="game-header">
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="score-badge">Puntos: <span id="current-score">0</span></div>
+        </header>
+
+        <main class="game-layout">
+            <div class="question-container">
+                <span class="question-label">EL DATO:</span>
+                <p id="question-text">Cargando dato curioso...</p>
+            </div>
+
+            <!-- Cuadrícula con las 7 candidatas -->
+            <div class="candidates-grid" id="candidates-grid">
+                <div class="candidate-card" data-person="bego">
+                    <img src="bego.jpeg" alt="Bego" class="candidate-img">
+                    <span class="candidate-name">Bego</span>
+                </div>
+                <div class="candidate-card" data-person="luis">
+                    <img src="luis.jpeg" alt="Luis" class="candidate-img">
+                    <span class="candidate-name">Luis</span>
+                </div>
+                <div class="candidate-card" data-person="julia">
+                    <img src="julia.jpeg" alt="Julia" class="candidate-img">
+                    <span class="candidate-name">Julia</span>
+                </div>
+                <div class="candidate-card" data-person="rocio">
+                    <img src="rocio.jpeg" alt="Rocío" class="candidate-img">
+                    <span class="candidate-name">Rocío</span>
+                </div>
+                <div class="candidate-card" data-person="elena">
+                    <img src="elena.jpeg" alt="Elena" class="candidate-img">
+                    <span class="candidate-name">Elena</span>
+                </div>
+                <div class="candidate-card" data-person="patri">
+                    <img src="patri.jpeg" alt="Patri" class="candidate-img">
+                    <span class="candidate-name">Patri</span>
+                </div>
+                <div class="candidate-card" data-person="tere">
+                    <img src="tere.jpeg" alt="Tere" class="candidate-img">
+                    <span class="candidate-name">Tere</span>
+                </div>
+            </div>
+            
+            <!-- NUEVO: Controles de navegación -->
+            <div class="nav-controls">
+                <button id="prev-btn" class="nav-arrow hidden" aria-label="Anterior">&#10140;</button>
+                <button id="next-btn" class="nav-arrow hidden" aria-label="Siguiente">&#10140;</button>
+            </div>
+        </main>
+    </section>
+
+    <!-- PANTALLA DE PUNTUACIÓN FINAL -->
+    <section id="result-screen" class="screen hidden">
+        <div class="card-result">
+            <h2>¡Has terminado el juego!</h2>
+            <div class="final-score-container">
+                <span id="final-score">0</span>
+                <p id="total-text">Respuestas correctas de 19</p>
+            </div>
+            <p id="result-feedback"></p>
+            
+            <div class="breakdown-container">
+                <h3>Respuestas</h3>
+                <div id="results-breakdown" class="results-list">
+                </div>
+            </div>
+
+            <button id="restart-btn" class="main-button">Jugar de nuevo</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Juego hecho por una hermana super guay &copy; 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
